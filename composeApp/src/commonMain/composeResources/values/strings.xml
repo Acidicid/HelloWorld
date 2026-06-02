@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main">Main</string>
+    <string name="buttons">Buttons</string>
+    <string name="checkboxes">Checkboxes</string>
+    <string name="chips">Chips</string>
+    <string name="datepicker">Datepicker</string>
+    <string name="dialog">Dialog</string>
+    <string name="divider">Divider</string>
+    <string name="progress_bar">Progress bar</string>
+    <string name="radio_buttons">Radio buttons</string>
+    <string name="switch_screen">Switch</string>
+    <string name="timepicker">Timepicker</string>
+    <string name="back">Back</string>
+</resources>
