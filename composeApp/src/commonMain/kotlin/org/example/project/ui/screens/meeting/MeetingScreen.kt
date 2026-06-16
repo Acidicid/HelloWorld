@@ -26,9 +26,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.example.project.TimeZoneHelperImpl
-import org.example.project.ui.components.AddTimeZoneDialog
 import org.example.project.ui.components.HourSelector
-import org.example.project.ui.components.MeetingResultDialog
+import org.example.project.ui.shared.dialogs.AddTimeZoneDialog
+import org.example.project.ui.shared.dialogs.MeetingDialog
 
 @Composable
 fun MeetingScreen(modifier: Modifier = Modifier) {
@@ -147,7 +147,7 @@ fun MeetingScreen(modifier: Modifier = Modifier) {
 
     // Діалог результату
     if (showResultDialog) {
-        MeetingResultDialog(
+        MeetingDialog(
             hours = meetingHours,
             onDismiss = { showResultDialog = false }
         )

@@ -75,6 +75,14 @@ kotlin {
             implementation(libs.datetime)
         }
     }
+    val wasmJsMain = null
+    wasmJsMain?.dependencies {
+        implementation(npm("@js-joda/timezone", "2.25.1"))
+    }
+    val jsMain = null
+    jsMain?.dependencies {
+        implementation(npm("@js-joda/timezone", "2.25.1"))
+    }
 }
 
 android {

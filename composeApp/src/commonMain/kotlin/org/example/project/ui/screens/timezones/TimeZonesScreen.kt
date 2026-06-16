@@ -27,7 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.example.project.TimeZoneHelperImpl
-import org.example.project.ui.components.AddTimeZoneDialog
+import org.example.project.ui.shared.dialogs.AddTimeZoneDialog
 import org.example.project.ui.components.TimeZoneCard
 
 @Composable
