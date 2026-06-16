@@ -1,5 +1,7 @@
 package org.example.project.ui.screens
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -9,8 +11,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -94,10 +94,9 @@ fun AppNavigation() {
             startDestination = Screen.Main.route,
         ) {
             composable(Screen.Main.route) {
-                MainScreen(
-                    paddingValues = paddingValues,
-                    onNavigate = { route -> navController.navigate(route) }
-                )
+                composable(Screen.Main.route) {
+                    MainScreen()
+                }
             }
             composable(Screen.Buttons.route) {
                 ButtonsScreen(

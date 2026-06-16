@@ -1,53 +1,57 @@
 package org.example.project.ui.screens.main
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import org.example.project.ui.screens.Screen
+import org.example.project.ui.screens.meeting.MeetingScreen
+import org.example.project.ui.screens.timezones.TimeZonesScreen
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen(
-    paddingValues: PaddingValues,
-    onNavigate: (String) -> Unit
-) {
-    val screens = listOf(
-        Screen.Buttons,
-        Screen.Checkboxes,
-        Screen.Chips,
-        Screen.Datepicker,
-        Screen.Dialog,
-        Screen.Divider,
-        Screen.ProgressBar,
-        Screen.RadioButtons,
-        Screen.Switch,
-        Screen.Timepicker,
-    )
+fun MainScreen() {
+    var selectedTab by remember { mutableStateOf(0) }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(paddingValues)
-            .padding(horizontal = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(vertical = 16.dp)
-    ) {
-        items(screens.size) { index ->
-            Button(
-                onClick = { onNavigate(screens[index].route) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(screens[index].title)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(if (selectedTab == 0) "Time Zones" else "Find Meeting Time") }
+            )
+        },
+        bottomBar = {
+            NavigationBar {
+                NavigationBarItem(
+                    selected = selectedTab == 0,
+                    onClick = { selectedTab = 0 },
+                    icon = { Icon(Icons.Default.List, contentDescription = "Timezones") },
+                    label = { Text("Zones") }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 1,
+                    onClick = { selectedTab = 1 },
+                    icon = { Icon(Icons.Default.DateRange, contentDescription = "Meeting") },
+                    label = { Text("Meeting") }
+                )
             }
+        }
+    ) { paddingValues ->
+        when (selectedTab) {
+            0 -> TimeZonesScreen(modifier = Modifier.fillMaxSize().padding(paddingValues))
+            1 -> MeetingScreen(modifier = Modifier.fillMaxSize().padding(paddingValues))
         }
     }
 }
